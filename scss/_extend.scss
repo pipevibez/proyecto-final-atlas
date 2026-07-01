@@ -1,0 +1,95 @@
+// ================================================================
+// _EXTEND.SCSS — ALG Static Academic Edition
+// Placeholders silenciosos. Se activan solo cuando se les llama
+// con @extend. No generan CSS por sí solos.
+// ================================================================
+
+
+// ----------------------------------------------------------------
+// %CARD-BASE
+// Base común para todas las cards del proyecto.
+// Se extiende en: .service-card, .company-card, .benefit-card,
+//                 .differential-card, .certification-badge
+// ----------------------------------------------------------------
+
+%card-base {
+  background-color: $color-white;
+  border-radius: $radius-lg;
+  border: 1px solid $color-border-light;
+  box-shadow: $shadow-card;
+  overflow: hidden;
+  transition: $transition-card;
+}
+
+
+// ----------------------------------------------------------------
+// %BUTTON-BASE
+// Forma y comportamiento base para todos los botones.
+// Se extiende en: .alg-btn y sus variantes.
+// ----------------------------------------------------------------
+
+%button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  padding: $space-3 $space-7;
+  border-radius: $radius-pill;
+  font-family: $font-primary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-wide;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: $transition-base;
+  white-space: nowrap;
+
+  &:focus-visible {
+    outline: 3px solid $color-focus-ring;
+    outline-offset: 3px;
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+
+// ----------------------------------------------------------------
+// %SECTION-TITLE
+// Estilo base para títulos principales de sección (H2).
+// Se extiende en: cualquier título que necesite este tratamiento.
+// ----------------------------------------------------------------
+
+%section-title {
+  font-family: $font-primary;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  letter-spacing: $letter-spacing-tight;
+  margin-bottom: $space-5;
+
+  @include respond-to(md) {
+    font-size: $font-size-xl;
+  }
+}
+
+
+// ----------------------------------------------------------------
+// %EYEBROW
+// Texto pequeño destacado sobre un título (label / categoría).
+// Ejemplo: "Nuestros servicios" encima de un H2.
+// Se extiende cuando se necesite el patrón eyebrow + título.
+// ----------------------------------------------------------------
+
+%eyebrow {
+  display: block;
+  font-family: $font-primary;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  letter-spacing: $letter-spacing-wider;
+  text-transform: uppercase;
+  color: $color-accent;
+  margin-bottom: $space-3;
+}

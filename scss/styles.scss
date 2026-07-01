@@ -1,0 +1,17 @@
+// ================================================================
+// STYLES.SCSS — ALG Static Academic Edition
+// Punto de entrada. No escribir estilos aquí directamente.
+// Orden de carga: fijo y obligatorio.
+// ================================================================
+
+@import 'variables';
+@import 'mixins';
+@import 'extend';
+@import 'base';
+@import 'buttons';
+@import 'header';
+@import 'footer';
+@import 'cards';
+@import 'sections';
+@import 'forms';
+@import 'responsive';

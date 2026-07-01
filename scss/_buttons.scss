@@ -1,0 +1,160 @@
+// ================================================================
+// _BUTTONS.SCSS - ALG Static Academic Edition
+// Sistema de botones. Estructura via @extend %button-base,
+// variantes de color via @include button-variant().
+// Ver _extend.scss y _mixins.scss para las definiciones de base.
+//
+// Uso en HTML:
+//   <a class="alg-btn alg-btn--primary" href="#">CTA</a>
+//   <a class="alg-btn alg-btn--outline" href="#">Secundario</a>
+// ================================================================
+
+
+// ----------------------------------------------------------------
+// BASE - .ALG-BTN
+// Solo estructura y comportamiento. Siempre va acompañado de un
+// modificador de variante que aporta el color.
+// ----------------------------------------------------------------
+
+.alg-btn {
+  @extend %button-base;
+}
+
+
+// ----------------------------------------------------------------
+// .ALG-BTN--PRIMARY
+// CTA principal del proyecto. Turquesa sobre fondo oscuro.
+// Uso: heroes, secciones de cierre, acciones principales.
+// ----------------------------------------------------------------
+
+.alg-btn--primary {
+  @extend %button-base;
+
+  @include button-variant(
+    $bg:          $color-accent,
+    $color:       $color-dark-navy,
+    $hover-bg:    $color-accent-hover,
+    $hover-color: $color-dark-navy
+  );
+}
+
+
+// ----------------------------------------------------------------
+// .ALG-BTN--OUTLINE
+// Borde turquesa, fondo transparente. Se rellena en hover.
+// Uso: acciones secundarias, secciones claras.
+// ----------------------------------------------------------------
+
+.alg-btn--outline {
+  @extend %button-base;
+
+  @include button-variant(
+    $bg:           transparent,
+    $color:        $color-accent,
+    $border-color: $color-accent,
+    $hover-bg:     $color-accent,
+    $hover-color:  $color-dark-navy
+  );
+}
+
+
+// ----------------------------------------------------------------
+// .ALG-BTN--LIGHT
+// Fondo blanco, texto oscuro. Para secciones de fondo dark-navy
+// o deep-blue donde el turquesa no contrasta con el contexto.
+// ----------------------------------------------------------------
+
+.alg-btn--light {
+  @extend %button-base;
+
+  @include button-variant(
+    $bg:          $color-white,
+    $color:       $color-dark-navy,
+    $hover-bg:    $color-gray-100,
+    $hover-color: $color-dark-navy
+  );
+}
+
+
+// ----------------------------------------------------------------
+// .FLOATING-WHATSAPP
+// Boton flotante de WhatsApp. Presente en las 5 paginas.
+// Posicion fija, esquina inferior derecha. Independiente del
+// formulario de contacto.
+//
+// HTML esperado:
+//   <a class="floating-whatsapp"
+//      href="#"
+//      target="_blank"
+//      rel="noopener noreferrer"
+//      aria-label="Contactar a Atlas Logistics Group por WhatsApp">
+//     <!-- SVG icon -->
+//   </a>
+// ----------------------------------------------------------------
+
+.floating-whatsapp {
+  // Posicionamiento fijo
+  position: fixed;
+  bottom: $space-7;      // 40px del borde inferior
+  right:  $space-7;      // 40px del borde derecho
+  z-index: $z-floating;
+
+  // Forma
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width:  56px;
+  height: 56px;
+  border-radius: $radius-pill;
+
+  // Verde WhatsApp - color de marca externo, no se tokeniza
+  // porque no pertenece a la paleta ALG sino a la de WhatsApp
+  background-color: #25D366;
+  color: $color-white;
+
+  text-decoration: none;
+  box-shadow: $shadow-md;
+  transition: $transition-base;
+
+  // SVG inline hereda color via currentColor
+  svg {
+    width: 28px;
+    height: 28px;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+
+  &:hover {
+    background-color: #1EBC5B;   // Verde mas oscuro en hover
+    color: $color-white;
+    text-decoration: none;
+    transform: translateY(-3px);
+    box-shadow: $shadow-lg;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $color-focus-ring;
+    outline-offset: 3px;
+    background-color: #1EBC5B;
+    color: $color-white;
+    text-decoration: none;
+  }
+
+  &:active {
+    transform: translateY(-1px);
+    box-shadow: $shadow-md;
+  }
+
+  // Mobile - boton mas compacto, alejado del borde minimo tactil
+  @include respond-to(sm) {
+    bottom: $space-5;   // 24px
+    right:  $space-5;
+    width:  48px;
+    height: 48px;
+
+    svg {
+      width: 24px;
+      height: 24px;
+    }
+  }
+}

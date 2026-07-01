@@ -1,0 +1,176 @@
+// ================================================================
+// _VARIABLES.SCSS — ALG Static Academic Edition
+// Sistema de tokens de diseño. Única fuente de verdad visual.
+// ================================================================
+
+
+// ----------------------------------------------------------------
+// COLORES
+// ----------------------------------------------------------------
+
+// Paleta primaria — azul corporativo
+$color-dark-navy:     #0D1B2E;   // Fondo principal de secciones oscuras
+$color-deep-blue:     #152740;   // Fondo secundario oscuro, navbar
+$color-mid-blue:      #1E3A5F;   // Superficie intermedia, hover en dark
+$color-blue-muted:    #2C4A6E;   // Borde sutil en contextos oscuros, cards
+
+// Acento — turquesa institucional
+$color-accent:        #00BFB3;   // Acento principal: CTAs, highlights, íconos activos
+$color-accent-hover:  #00A89D;   // Estado hover del acento
+$color-accent-light:  #E0F7F6;   // Fondo suave para badges o highlight sobre blanco
+
+// Neutros claros
+$color-white:         #FFFFFF;
+$color-gray-50:       #F8FAFB;   // Fondo de secciones claras
+$color-gray-100:      #F1F3F5;
+$color-gray-200:      #E9ECEF;   // Bordes sobre fondo claro
+$color-gray-300:      #DEE2E6;
+$color-gray-400:      #CED4DA;
+$color-gray-500:      #ADB5BD;   // Texto secundario sobre blanco
+$color-gray-600:      #6C757D;
+$color-gray-700:      #495057;
+$color-gray-800:      #343A40;
+
+// Texto
+$color-text:          #0F1B2D;   // Texto principal — casi negro con tinte azul
+$color-text-secondary:#5A6778;   // Texto secundario sobre fondos claros
+$color-text-on-dark:  #C8D8E8;   // Párrafos sobre fondos oscuros
+$color-heading-dark:  #FFFFFF;   // Títulos sobre fondos oscuros
+
+// Bordes
+$color-border-dark:   rgba(255, 255, 255, 0.10);  // Bordes en contextos oscuros
+$color-border-light:  rgba(0, 0, 0, 0.08);         // Bordes en contextos claros
+
+// Estados
+$color-success:       #1DB87A;
+$color-error:         #E05252;
+$color-focus-ring:    rgba(0, 191, 179, 0.35);
+
+// Alias semánticos (usados en partials posteriores)
+$bg-dark:             $color-dark-navy;
+$bg-section-alt:      $color-gray-50;
+$bg-card-dark:        $color-deep-blue;
+
+
+// ----------------------------------------------------------------
+// TIPOGRAFÍA
+// ----------------------------------------------------------------
+
+$font-primary:        'Poppins', sans-serif;
+
+// Escala de pesos
+$font-weight-regular: 400;
+$font-weight-medium:  500;
+$font-weight-semibold:600;
+$font-weight-bold:    700;
+$font-weight-extrabold:800;
+
+// Escala de tamaños
+$font-size-xs:        0.75rem;   // 12px
+$font-size-sm:        0.875rem;  // 14px
+$font-size-base:      1rem;      // 16px
+$font-size-md:        1.125rem;  // 18px
+$font-size-lg:        1.25rem;   // 20px
+$font-size-xl:        1.5rem;    // 24px
+$font-size-2xl:       2rem;      // 32px
+$font-size-3xl:       2.5rem;    // 40px
+$font-size-4xl:       3rem;      // 48px
+$font-size-display:   3.75rem;   // 60px — stat numbers, hero
+
+// Line heights
+$line-height-tight:   1.2;
+$line-height-snug:    1.35;
+$line-height-base:    1.6;
+$line-height-relaxed: 1.75;
+
+// Letter spacing
+$letter-spacing-tight:  -0.02em;
+$letter-spacing-normal:  0;
+$letter-spacing-wide:    0.04em;
+$letter-spacing-wider:   0.08em;   // Para labels y eyebrows en caps
+
+
+// ----------------------------------------------------------------
+// ESPACIADOS
+// ----------------------------------------------------------------
+
+// Escala de base 8px — proporcional y predecible
+$space-1:   0.25rem;   //  4px
+$space-2:   0.5rem;    //  8px
+$space-3:   0.75rem;   // 12px
+$space-4:   1rem;      // 16px
+$space-5:   1.5rem;    // 24px
+$space-6:   2rem;      // 32px
+$space-7:   2.5rem;    // 40px
+$space-8:   3rem;      // 48px
+$space-9:   4rem;      // 64px
+$space-10:  5rem;      // 80px
+$space-11:  6rem;      // 96px
+$space-12:  8rem;      // 128px
+
+// Padding de secciones — valores estándar por breakpoint
+$section-padding-y-desktop: $space-11;   // 96px
+$section-padding-y-tablet:  $space-9;    // 64px
+$section-padding-y-mobile:  $space-8;    // 48px
+
+
+// ----------------------------------------------------------------
+// BORDES Y RADIOS
+// ----------------------------------------------------------------
+
+$radius-sm:   4px;
+$radius-md:   8px;
+$radius-lg:   16px;
+$radius-xl:   24px;
+$radius-pill: 50px;
+
+
+// ----------------------------------------------------------------
+// SOMBRAS
+// ----------------------------------------------------------------
+
+$shadow-sm:   0 2px 8px rgba(0, 0, 0, 0.07);
+$shadow-md:   0 4px 20px rgba(0, 0, 0, 0.12);
+$shadow-lg:   0 8px 40px rgba(0, 0, 0, 0.20);
+$shadow-card: 0 2px 12px rgba(13, 27, 46, 0.10);  // Sombra específica de cards ALG
+
+// Sombra para paneles en glassmorphism
+$shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.28);
+
+
+// ----------------------------------------------------------------
+// BREAKPOINTS — alineados con Bootstrap 5
+// ----------------------------------------------------------------
+
+$bp-sm:   576px;
+$bp-md:   768px;
+$bp-lg:   992px;
+$bp-xl:   1200px;
+$bp-xxl:  1400px;
+
+// Ancho máximo del contenedor principal
+$container-max: 1140px;
+
+
+// ----------------------------------------------------------------
+// TRANSICIONES
+// ----------------------------------------------------------------
+
+$transition-fast:   all 0.15s ease;
+$transition-base:   all 0.28s ease;
+$transition-slow:   all 0.45s ease;
+
+// Transición específica para hover de cards
+$transition-card:   transform 0.28s ease, box-shadow 0.28s ease;
+
+
+// ----------------------------------------------------------------
+// Z-INDEX
+// ----------------------------------------------------------------
+
+$z-base:      0;
+$z-raised:    10;
+$z-header:    1000;
+$z-dropdown:  1050;
+$z-floating:  1030;   // Botón WhatsApp flotante — bajo el modal
+$z-modal:     1060;

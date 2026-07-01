@@ -1,0 +1,150 @@
+// ================================================================
+// _MIXINS.SCSS — ALG Static Academic Edition
+// Mixins reutilizables. Cada uno tiene un propósito claro y único.
+// ================================================================
+
+
+// ----------------------------------------------------------------
+// 1. SECTION-PADDING
+// Controla el padding vertical de cada sección.
+// Uso: @include section-padding;
+//      @include section-padding($top: $space-8, $bottom: $space-8);
+// ----------------------------------------------------------------
+
+@mixin section-padding(
+  $top:    $section-padding-y-desktop,
+  $bottom: $section-padding-y-desktop
+) {
+  padding-top: $top;
+  padding-bottom: $bottom;
+}
+
+
+// ----------------------------------------------------------------
+// 2. FLEX-CENTER
+// Centra hijos horizontalmente y opcionalmente en verticalmente.
+// Uso: @include flex-center;
+//      @include flex-center($direction: column);
+// ----------------------------------------------------------------
+
+@mixin flex-center($direction: row) {
+  display: flex;
+  flex-direction: $direction;
+  align-items: center;
+  justify-content: center;
+}
+
+
+// ----------------------------------------------------------------
+// 3. RESPOND-TO
+// Helper de media queries basado en $bp-* de variables.
+// Uso: @include respond-to(md) { ... }
+// ----------------------------------------------------------------
+
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == sm {
+    @media (max-width: $bp-sm - 1) { @content; }
+  } @else if $breakpoint == md {
+    @media (max-width: $bp-md - 1) { @content; }
+  } @else if $breakpoint == lg {
+    @media (max-width: $bp-lg - 1) { @content; }
+  } @else if $breakpoint == xl {
+    @media (max-width: $bp-xl - 1) { @content; }
+  } @else if $breakpoint == xxl {
+    @media (max-width: $bp-xxl - 1) { @content; }
+  } @else if $breakpoint == md-up {
+    @media (min-width: $bp-md) { @content; }
+  } @else if $breakpoint == lg-up {
+    @media (min-width: $bp-lg) { @content; }
+  } @else if $breakpoint == xl-up {
+    @media (min-width: $bp-xl) { @content; }
+  } @else {
+    @warn "Breakpoint `#{$breakpoint}` no definido. Usá: sm, md, lg, xl, xxl, md-up, lg-up, xl-up.";
+  }
+}
+
+
+// ----------------------------------------------------------------
+// 4. BUTTON-VARIANT
+// Genera un botón con color, hover y foco coherentes.
+// Uso: @include button-variant($bg: $color-accent, $color: $color-dark-navy);
+// ----------------------------------------------------------------
+
+@mixin button-variant(
+  $bg:           $color-accent,
+  $color:        $color-dark-navy,
+  $border-color: transparent,
+  $hover-bg:     $color-accent-hover,
+  $hover-color:  $color-dark-navy
+) {
+  background-color: $bg;
+  color: $color;
+  border: 2px solid $border-color;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $hover-bg;
+    color: $hover-color;
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $color-focus-ring;
+    outline-offset: 3px;
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+
+// ----------------------------------------------------------------
+// 5. PANEL-SURFACE
+// Genera un panel tipo formulario/contacto.
+// Por defecto: superficie oscura semitransparente sin blur.
+// Si $glass: true, agrega backdrop-filter para glassmorphism.
+// Uso: @include panel-surface;
+//      @include panel-surface($glass: true);
+// ----------------------------------------------------------------
+
+@mixin panel-surface(
+  $bg:      rgba(21, 39, 64, 0.85),
+  $glass:   false,
+  $radius:  $radius-lg,
+  $border:  $color-border-dark,
+  $shadow:  $shadow-glass
+) {
+  background: $bg;
+  border-radius: $radius;
+  border: 1px solid $border;
+  box-shadow: $shadow;
+
+  @if $glass {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+
+// ----------------------------------------------------------------
+// 6. IMAGE-COVER
+// Para <img> o contenedores con imagen de fondo que deben cubrir su
+// área sin distorsión.
+// Uso en <img>: @include image-cover;
+// Uso en contenedor con bg-image: @include image-cover($as-bg: true);
+// ----------------------------------------------------------------
+
+@mixin image-cover($as-bg: false) {
+  @if $as-bg {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  } @else {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+}

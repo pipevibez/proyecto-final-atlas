@@ -1,0 +1,207 @@
+// ================================================================
+// _FORMS.SCSS — ALG Static Academic Edition
+// Componentes del panel de contacto: formulario, datos e iframe.
+// Usado exclusivamente en pages/contacto.html.
+// El panel usa glassmorphism moderado via mixin panel-surface.
+// ================================================================
+
+
+// ----------------------------------------------------------------
+// ALG-CONTACT-PANEL — Contenedor principal
+// Glassmorphism moderado: blur, fondo semitransparente, borde sutil.
+// Envuelve tanto el formulario como los datos de contacto.
+// Uso: <div class="alg-contact-panel">
+// ----------------------------------------------------------------
+
+.alg-contact-panel {
+  @include panel-surface($glass: true);
+  padding: $space-8;
+}
+
+
+// ----------------------------------------------------------------
+// ALG-CONTACT-FORM — Formulario HTML dentro del panel
+// Se combina con clases Bootstrap: form-control, form-label,
+// form-select, mb-3. El nesting aplica estilos propios
+// sobre los elementos de Bootstrap sin romper su accesibilidad.
+// Uso: <form class="alg-contact-form">
+// ----------------------------------------------------------------
+
+.alg-contact-form {
+
+  // Labels
+  .form-label {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-heading-dark;
+    margin-bottom: $space-2;
+  }
+
+  // Inputs de texto, email, tel y select
+  .form-control,
+  .form-select {
+    background-color: rgba($color-white, 0.07);
+    border: 1px solid $color-border-dark;
+    border-radius: $radius-md;
+    color: $color-heading-dark;
+    font-family: $font-primary;
+    font-size: $font-size-sm;
+    padding: $space-3 $space-4;
+    transition: border-color $transition-base, box-shadow $transition-base, background-color $transition-base;
+    height: auto;
+
+    &::placeholder {
+      color: rgba($color-heading-dark, 0.32);
+    }
+
+    &:focus {
+      background-color: rgba($color-white, 0.11);
+      border-color: $color-accent;
+      box-shadow: 0 0 0 3px $color-focus-ring;
+      color: $color-heading-dark;
+      outline: none;
+    }
+  }
+
+  // Select: reemplazar flecha nativa con color coherente
+  .form-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23C8D8E8' d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+
+    option {
+      background-color: $color-deep-blue;
+      color: $color-heading-dark;
+    }
+  }
+
+  // Textarea
+  textarea.form-control {
+    min-height: 136px;
+    resize: vertical;
+  }
+
+  // Campo de formulario — espaciado entre fields
+  &__field {
+    margin-bottom: $space-5;
+  }
+
+  // Botón de submit — ocupa el ancho completo
+  &__submit {
+    width: 100%;
+    margin-top: $space-4;
+  }
+
+  // Separación visual entre campos en fila (Bootstrap row)
+  .row > [class*="col"] {
+    &:first-child .alg-contact-form__field {
+      padding-right: $space-2;
+    }
+
+    &:last-child .alg-contact-form__field {
+      padding-left: $space-2;
+    }
+  }
+}
+
+
+// ----------------------------------------------------------------
+// ALG-CONTACT-INFO — Columna de datos de contacto
+// Título + items (ícono + texto) + link a mapa + iframe.
+// Está a la derecha del formulario en desktop (col ~40%).
+// Uso: <div class="alg-contact-info">
+// ----------------------------------------------------------------
+
+.alg-contact-info {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-left: $space-5;
+
+  &__title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    color: $color-heading-dark;
+    margin-bottom: $space-6;
+    line-height: $line-height-snug;
+  }
+
+  &__list {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: $space-6;
+  }
+
+  &__item {
+    display: flex;
+    align-items: flex-start;
+    gap: $space-3;
+    margin-bottom: $space-5;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__icon {
+    font-size: 1.1rem;
+    color: $color-accent;
+    flex-shrink: 0;
+    margin-top: 2px;
+    line-height: 1;
+  }
+
+  &__text {
+    font-size: $font-size-sm;
+    color: $color-text-on-dark;
+    line-height: $line-height-relaxed;
+    margin-bottom: 0;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-accent;
+    text-decoration: none;
+    transition: $transition-fast;
+
+    &:hover {
+      color: $color-accent-hover;
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 3px solid $color-focus-ring;
+      outline-offset: 2px;
+      border-radius: $radius-sm;
+    }
+  }
+}
+
+
+// ----------------------------------------------------------------
+// ALG-MAP — Contenedor del iframe de Google Maps
+// El iframe ya tiene title, aria-label y loading="lazy"
+// incluidos en el HTML.
+// Uso: <div class="alg-map"> <iframe ...> </div>
+// ----------------------------------------------------------------
+
+.alg-map {
+  width: 100%;
+  border-radius: $radius-md;
+  overflow: hidden;
+  border: 1px solid $color-border-dark;
+  box-shadow: $shadow-md;
+  flex: 1;
+  min-height: 260px;
+
+  &__iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 260px;
+    border: none;
+    filter: grayscale(0.15) brightness(0.92);
+  }
+}

@@ -1,0 +1,291 @@
+// ================================================================
+// _BASE.SCSS — ALG Static Academic Edition
+// Reset ligero + estilos de elementos globales + utilidades mínimas.
+// No reemplaza Bootstrap — lo complementa con identidad ALG.
+// ================================================================
+
+
+// ----------------------------------------------------------------
+// RESET LIGERO
+// ----------------------------------------------------------------
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+
+// ----------------------------------------------------------------
+// HTML
+// ----------------------------------------------------------------
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+
+// ----------------------------------------------------------------
+// BODY
+// ----------------------------------------------------------------
+
+body {
+  font-family: $font-primary;
+  font-size: $font-size-base;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-base;
+  color: $color-text;
+  background-color: $color-white;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+// ----------------------------------------------------------------
+// HEADINGS H1–H6
+// ----------------------------------------------------------------
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-primary;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-tight;
+  letter-spacing: $letter-spacing-tight;
+  color: $color-text;
+  margin-top: 0;
+  margin-bottom: $space-4;
+}
+
+h1 {
+  font-size: $font-size-4xl;
+  font-weight: $font-weight-extrabold;
+
+  @include respond-to(md) {
+    font-size: $font-size-3xl;
+  }
+
+  @include respond-to(sm) {
+    font-size: $font-size-2xl;
+  }
+}
+
+h2 {
+  font-size: $font-size-3xl;
+
+  @include respond-to(md) {
+    font-size: $font-size-2xl;
+  }
+
+  @include respond-to(sm) {
+    font-size: $font-size-xl;
+  }
+}
+
+h3 {
+  font-size: $font-size-2xl;
+
+  @include respond-to(md) {
+    font-size: $font-size-xl;
+  }
+}
+
+h4 {
+  font-size: $font-size-xl;
+}
+
+h5 {
+  font-size: $font-size-lg;
+}
+
+h6 {
+  font-size: $font-size-md;
+}
+
+
+// ----------------------------------------------------------------
+// PÁRRAFOS
+// ----------------------------------------------------------------
+
+p {
+  margin-top: 0;
+  margin-bottom: $space-4;
+  line-height: $line-height-relaxed;
+  color: $color-text-secondary;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+
+// ----------------------------------------------------------------
+// ENLACES
+// ----------------------------------------------------------------
+
+a {
+  color: $color-accent;
+  text-decoration: none;
+  transition: $transition-fast;
+
+  &:hover {
+    color: $color-accent-hover;
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $color-focus-ring;
+    outline-offset: 2px;
+    border-radius: $radius-sm;
+  }
+}
+
+
+// ----------------------------------------------------------------
+// IMÁGENES
+// ----------------------------------------------------------------
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+
+// ----------------------------------------------------------------
+// LISTAS
+// ----------------------------------------------------------------
+
+ul, ol {
+  padding-left: $space-5;
+  margin-top: 0;
+  margin-bottom: $space-4;
+}
+
+li {
+  margin-bottom: $space-2;
+}
+
+// Reset para listas usadas como layout (nav, cards, etc.)
+.list-reset {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+
+
+// ----------------------------------------------------------------
+// SECCIONES
+// ----------------------------------------------------------------
+
+section {
+  width: 100%;
+}
+
+
+// ----------------------------------------------------------------
+// SELECCIÓN DE TEXTO
+// ----------------------------------------------------------------
+
+::selection {
+  background-color: $color-accent;
+  color: $color-dark-navy;
+}
+
+
+// ----------------------------------------------------------------
+// CLASES UTILITARIAS PROPIAS
+// Solo las que Bootstrap no cubre o que sobrescriben con identidad ALG
+// ----------------------------------------------------------------
+
+// Títulos de sección
+.section-title {
+  @extend %section-title;
+  color: $color-text;
+}
+
+.section-title--white {
+  @extend %section-title;
+  color: $color-heading-dark;
+}
+
+// Subtítulo / bajada de sección
+.section-subtitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-regular;
+  color: $color-text-secondary;
+  line-height: $line-height-relaxed;
+  max-width: 640px;
+  margin-bottom: $space-7;
+}
+
+.section-subtitle--white {
+  @extend .section-subtitle;
+  color: $color-text-on-dark;
+}
+
+// Texto acento — turquesa
+.text-accent {
+  color: $color-accent;
+}
+
+// Fondos de sección
+.bg-dark-blue {
+  background-color: $color-dark-navy;
+  color: $color-heading-dark;
+
+  h1, h2, h3, h4 {
+    color: $color-heading-dark;
+  }
+
+  p {
+    color: $color-text-on-dark;
+  }
+}
+
+.bg-deep-blue {
+  background-color: $color-deep-blue;
+  color: $color-heading-dark;
+
+  h1, h2, h3, h4 {
+    color: $color-heading-dark;
+  }
+
+  p {
+    color: $color-text-on-dark;
+  }
+}
+
+.bg-soft {
+  background-color: $color-gray-50;
+}
+
+// Visually hidden — accesibilidad
+// Equivalente al de Bootstrap, incluido aquí por explicitez académica
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+// Separador de secciones — línea de acento (opcional, decorativa)
+.section-divider {
+  width: 48px;
+  height: 3px;
+  background-color: $color-accent;
+  border: none;
+  border-radius: $radius-pill;
+  margin: 0 0 $space-6 0;
+}
+
+.section-divider--centered {
+  @extend .section-divider;
+  margin-left: auto;
+  margin-right: auto;
+}

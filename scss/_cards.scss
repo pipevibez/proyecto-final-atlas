@@ -1,0 +1,368 @@
+// ================================================================
+// _CARDS.SCSS — ALG Static Academic Edition
+// Componentes de card reutilizables. Todos extienden %card-base
+// o siguen el mismo sistema de tokens de diseño.
+// ================================================================
+
+
+// ----------------------------------------------------------------
+// ALG-CARD — Card general
+// Base para diferenciales (Quiénes Somos) y cualquier card
+// que no requiera tratamiento específico.
+// Uso: <article class="alg-card">
+// ----------------------------------------------------------------
+
+.alg-card {
+  @extend %card-base;
+  padding: $space-6;
+  height: 100%;
+
+  &__icon {
+    font-size: 1.75rem;
+    color: $color-accent;
+    margin-bottom: $space-4;
+    display: block;
+    line-height: 1;
+  }
+
+  &__title {
+    font-size: $font-size-md;
+    font-weight: $font-weight-semibold;
+    color: $color-text;
+    margin-bottom: $space-3;
+    line-height: $line-height-snug;
+  }
+
+  &__body {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    line-height: $line-height-relaxed;
+    margin-bottom: 0;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-md;
+  }
+}
+
+
+// ----------------------------------------------------------------
+// ALG-COMPANY-CARD — Cards de empresas (empresas.html)
+// Fondo oscuro, logo blanco centrado, nombre, descripción de rol
+// y CTA. Trigger de Bootstrap Modal al pulsar "Ver empresa".
+// Uso: <article class="alg-company-card" data-bs-toggle="modal" ...>
+// ----------------------------------------------------------------
+
+.alg-company-card {
+  @extend %card-base;
+  background-color: $color-deep-blue;
+  border-color: $color-border-dark;
+  padding: $space-7 $space-5;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: $space-4;
+  height: 100%;
+  cursor: pointer;
+
+  &__logo {
+    display: block;
+    width: 100%;
+    max-width: 140px;
+    max-height: 52px;
+    object-fit: contain;
+    object-position: center;
+    margin: 0 auto;
+  }
+
+  &__name {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-heading-dark;
+    letter-spacing: $letter-spacing-wide;
+    text-transform: uppercase;
+    margin-bottom: 0;
+    line-height: $line-height-snug;
+  }
+
+  &__role {
+    font-size: $font-size-xs;
+    color: $color-text-on-dark;
+    line-height: $line-height-relaxed;
+    margin-bottom: 0;
+    opacity: 0.85;
+  }
+
+  &__cta {
+    margin-top: auto;
+  }
+
+  &:hover {
+    background-color: $color-mid-blue;
+    border-color: rgba($color-accent, 0.35);
+    box-shadow: 0 6px 28px rgba(0, 0, 0, 0.32);
+    transform: translateY(-3px);
+  }
+}
+
+
+// ----------------------------------------------------------------
+// ALG-COMPANY-MODAL — Modal de empresa sobre Bootstrap Modal
+// Se añade la clase al elemento .modal para scopear los estilos.
+// Uso: <div class="modal alg-company-modal" ...>
+// ----------------------------------------------------------------
+
+.alg-company-modal {
+
+  .modal-content {
+    background-color: $color-deep-blue;
+    border: 1px solid $color-border-dark;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-glass;
+    color: $color-text-on-dark;
+  }
+
+  .modal-header {
+    border-bottom: 1px solid $color-border-dark;
+    padding: $space-5 $space-6;
+
+    .modal-title {
+      color: $color-heading-dark;
+      font-weight: $font-weight-semibold;
+      font-size: $font-size-xl;
+    }
+
+    .btn-close {
+      filter: invert(1) brightness(0.75);
+
+      &:focus-visible {
+        outline: 3px solid $color-focus-ring;
+        outline-offset: 3px;
+      }
+    }
+  }
+
+  .modal-body {
+    padding: $space-7 $space-6;
+    text-align: center;
+  }
+
+  .modal-footer {
+    border-top: 1px solid $color-border-dark;
+    padding: $space-4 $space-6;
+  }
+
+  &__logo {
+    display: block;
+    max-width: 160px;
+    max-height: 56px;
+    width: 100%;
+    object-fit: contain;
+    margin: 0 auto $space-5;
+  }
+
+  &__sigla {
+    @extend %eyebrow;
+    display: block;
+    margin-bottom: $space-2;
+  }
+
+  &__description {
+    font-size: $font-size-base;
+    color: $color-text-on-dark;
+    line-height: $line-height-relaxed;
+    max-width: 480px;
+    margin: 0 auto $space-5;
+  }
+}
+
+
+// ----------------------------------------------------------------
+// ALG-SERVICE-CARD — Cards de servicios y beneficios
+// Usada en index.html (servicios destacados) y
+// servicios.html (bloque de beneficios).
+// Uso: <article class="alg-service-card">
+// ----------------------------------------------------------------
+
+.alg-service-card {
+  @extend %card-base;
+  padding: $space-6;
+  height: 100%;
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    font-size: 1.75rem;
+    color: $color-accent;
+    margin-bottom: $space-4;
+    line-height: 1;
+    transition: transform $transition-base;
+  }
+
+  &__title {
+    font-size: $font-size-md;
+    font-weight: $font-weight-semibold;
+    color: $color-text;
+    margin-bottom: $space-3;
+    line-height: $line-height-snug;
+  }
+
+  &__body {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    line-height: $line-height-relaxed;
+    margin-bottom: 0;
+  }
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-md;
+    border-color: rgba($color-accent, 0.22);
+
+    .alg-service-card__icon {
+      transform: scale(1.12);
+    }
+  }
+}
+
+
+// ----------------------------------------------------------------
+// ALG-BADGE-CARD — Certificaciones internacionales
+// Usada en quienes-somos.html para OEA, BASC, CTPAT,
+// IATA, NVOCC y GMP. Layout: sigla destacada + texto.
+// Uso: <div class="alg-badge-card">
+// ----------------------------------------------------------------
+
+.alg-badge-card {
+  @extend %card-base;
+  padding: $space-4 $space-5;
+  display: flex;
+  align-items: flex-start;
+  gap: $space-4;
+
+  &__sigla {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-extrabold;
+    color: $color-accent;
+    letter-spacing: $letter-spacing-tight;
+    line-height: 1;
+    white-space: nowrap;
+    min-width: 72px;
+    padding-top: 2px;
+  }
+
+  &__content {
+    flex: 1;
+  }
+
+  &__label {
+    display: block;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $color-text;
+    margin-bottom: $space-1;
+    line-height: $line-height-snug;
+  }
+
+  &__description {
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+    line-height: $line-height-relaxed;
+    margin-bottom: 0;
+  }
+
+  &:hover {
+    border-color: rgba($color-accent, 0.28);
+    box-shadow: $shadow-md;
+  }
+}
+
+
+// ----------------------------------------------------------------
+// ALG-STAT — Bloque de estadística numérica
+// Usado en servicios.html hero (120+, 5+, 100+).
+// Número en tipografía display + etiqueta en caps.
+// Uso: <div class="alg-stat">
+// ----------------------------------------------------------------
+
+.alg-stat {
+  text-align: center;
+  padding: $space-4;
+
+  &__number {
+    display: block;
+    font-family: $font-primary;
+    font-size: $font-size-display;
+    font-weight: $font-weight-extrabold;
+    color: $color-accent;
+    line-height: 1;
+    letter-spacing: $letter-spacing-tight;
+    margin-bottom: $space-2;
+  }
+
+  &__label {
+    display: block;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    color: $color-text-on-dark;
+    letter-spacing: $letter-spacing-wider;
+    text-transform: uppercase;
+    line-height: $line-height-snug;
+  }
+}
+
+
+// ----------------------------------------------------------------
+// ALG-COMPANY-BLOCK — Bloque de empresa en servicios.html
+// Logo de color (horizontal) + nombre + descripción detallada.
+// Layout: logo a la izquierda, texto a la derecha.
+// Uso: <div class="alg-company-block">
+// ----------------------------------------------------------------
+
+.alg-company-block {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-6;
+  padding: $space-6 0;
+  border-bottom: 1px solid $color-border-light;
+
+  &:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  &__logo-wrap {
+    flex-shrink: 0;
+    width: 130px;
+    padding-top: $space-1;
+  }
+
+  &__logo {
+    display: block;
+    width: 100%;
+    max-height: 44px;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  &__name {
+    font-size: $font-size-md;
+    font-weight: $font-weight-semibold;
+    color: $color-text;
+    margin-bottom: $space-2;
+    line-height: $line-height-snug;
+  }
+
+  &__description {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    line-height: $line-height-relaxed;
+    margin-bottom: 0;
+  }
+}

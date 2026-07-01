@@ -1,0 +1,231 @@
+// ================================================================
+// _HEADER.SCSS — ALG Static Academic Edition
+// Navbar principal. Convive con Bootstrap — en el HTML:
+//   <nav class="navbar navbar-expand-lg alg-navbar">
+// Una sola estructura HTML, responsive via Bootstrap collapse.
+// Sin duplicación de markup para desktop/mobile.
+//
+// NOTA DE ESPECIFICIDAD:
+// Bootstrap usa .navbar-expand-lg .navbar-nav .nav-link (0,3,0).
+// Para sobrescribir sin !important, se anida .alg-navbar .navbar-nav
+// antes de .alg-navbar__link, alcanzando la misma especificidad (0,3,0).
+// ================================================================
+
+
+// ----------------------------------------------------------------
+// NAVBAR PRINCIPAL — WRAPPER
+// ----------------------------------------------------------------
+
+.alg-navbar {
+  background-color: $color-deep-blue;
+  border-bottom: 1px solid $color-border-dark;
+  padding-top:    $space-3;     // 12px — más ajustado que el default Bootstrap
+  padding-bottom: $space-3;
+
+
+  // ── LOGO ──────────────────────────────────────────────────────
+
+  .alg-navbar__logo {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    margin-right: $space-5;     // Aire entre logo y nav links en desktop
+
+    img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+  }
+
+
+  // ── NAV LINKS ─────────────────────────────────────────────────
+  // Anidado dentro de .navbar-nav para alcanzar especificidad (0,3,0)
+  // y sobrescribir el padding de Bootstrap sin !important.
+
+  .navbar-nav {
+
+    .alg-navbar__link {
+      font-family:      $font-primary;
+      font-size:        $font-size-xs;
+      font-weight:      $font-weight-semibold;
+      letter-spacing:   $letter-spacing-wider;
+      text-transform:   uppercase;
+      color:            $color-text-on-dark;
+      padding:          $space-2 $space-3;
+      border-radius:    $radius-md;
+      text-decoration:  none;
+      transition:       $transition-base;
+      position:         relative;
+
+      // Línea de acento animada bajo el link (solo visible en desktop)
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 2px;
+        left:   $space-3;
+        right:  $space-3;
+        height: 2px;
+        background-color: $color-accent;
+        border-radius: $radius-pill;
+        transform: scaleX(0);
+        transition: transform 0.25s ease;
+      }
+
+      &:hover {
+        color: $color-white;
+        text-decoration: none;
+
+        &::after {
+          transform: scaleX(1);
+        }
+      }
+
+      &:focus-visible {
+        color: $color-white;
+        outline: 3px solid $color-focus-ring;
+        outline-offset: 2px;
+        text-decoration: none;
+      }
+
+      // Estado activo — página actual
+      // Se marca con .active en el HTML y opcionalmente aria-current="page"
+      &.active,
+      &[aria-current="page"] {
+        color: $color-accent;
+
+        &::after {
+          transform: scaleX(1);
+        }
+      }
+    }
+  }
+
+
+  // ── REDES SOCIALES (DESKTOP) ───────────────────────────────────
+  // Dentro del collapse, a la derecha del nav.
+  // En desktop: separadas por borde vertical.
+  // En mobile: al final del menú colapsado, separadas por borde horizontal.
+
+  .alg-navbar__social {
+    display: flex;
+    align-items: center;
+    gap: $space-3;
+    margin-left: $space-4;
+    padding-left: $space-4;
+    border-left: 1px solid $color-border-dark;
+  }
+
+  .alg-navbar__social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: $color-text-on-dark;
+    text-decoration: none;
+    transition: $transition-base;
+
+    // SVG inline hereda color via currentColor
+    svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      display: block;
+    }
+
+    &:hover {
+      color: $color-accent;
+      text-decoration: none;
+    }
+
+    &:focus-visible {
+      outline: 3px solid $color-focus-ring;
+      outline-offset: 2px;
+      border-radius: $radius-sm;
+      color: $color-accent;
+    }
+  }
+
+
+  // ── TOGGLER — SOBRESCRITURA VISUAL DE BOOTSTRAP ───────────────
+
+  .navbar-toggler {
+    border: 1px solid $color-border-dark;
+    border-radius: $radius-md;
+    padding: $space-2 $space-3;
+    color: $color-text-on-dark;
+    transition: $transition-fast;
+
+    &:focus {
+      // Bootstrap pone box-shadow en focus — lo reemplazamos
+      box-shadow: 0 0 0 3px $color-focus-ring;
+      outline: none;
+    }
+
+    &:hover {
+      border-color: rgba($color-accent, 0.4);
+    }
+  }
+
+  // Ícono del toggler adaptado a fondo oscuro
+  // Bootstrap usa un SVG inline data URI — reemplazamos con trazo claro
+  .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28200%2C216%2C232%2C0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    width: 22px;
+    height: 22px;
+  }
+
+
+  // ── RESPONSIVE — MOBILE (hasta 991px, umbral Bootstrap lg) ────
+  // A partir de aquí el collapse está activo y los links se apilan.
+
+  @include respond-to(lg) {
+
+    // Separador entre el logo y el collapse
+    .navbar-collapse {
+      border-top: 1px solid $color-border-dark;
+      padding-top:    $space-3;
+      padding-bottom: $space-3;
+    }
+
+    // Links: apilados, full-width, sin ::after decorativo
+    .navbar-nav {
+
+      .alg-navbar__link {
+        display: block;
+        width: 100%;
+        padding: $space-3 $space-4;
+        font-size: $font-size-sm;
+        letter-spacing: $letter-spacing-wide;   // Menos comprimido en lectura vertical
+
+        // Sin línea animada en mobile — el layout vertical lo hace innecesario
+        &::after {
+          display: none;
+        }
+
+        &:hover {
+          background-color: rgba($color-white, 0.05);
+          border-radius: $radius-md;
+        }
+
+        &.active,
+        &[aria-current="page"] {
+          background-color: rgba($color-accent, 0.10);
+          border-radius: $radius-md;
+          color: $color-accent;
+        }
+      }
+    }
+
+    // Redes al final del collapse — separadas por borde horizontal
+    .alg-navbar__social {
+      border-left: none;
+      border-top: 1px solid $color-border-dark;
+      padding-left: $space-4;
+      padding-top:  $space-4;
+      margin-left:  0;
+      margin-top:   $space-3;
+      width: 100%;
+    }
+  }
+}

@@ -1,0 +1,397 @@
+// ================================================================
+// _RESPONSIVE.SCSS — ALG Static Academic Edition
+// Ajustes de media query: tablet → mobile → mobile pequeño.
+// Solo complementa lo definido en partials anteriores —
+// no duplica estructuras HTML ni oculta contenido principal.
+// ================================================================
+
+
+// ================================================================
+// TABLET — max-width: 991px ($bp-lg - 1)
+// Ajustes menores. Bootstrap col-md/col-lg ya hace el trabajo
+// estructural; aquí solo se refinan espaciados y tamaños.
+// ================================================================
+
+@include respond-to(lg) {
+
+  // --- Hero principal ---
+
+  .alg-hero {
+    @include section-padding($top: $space-10, $bottom: $space-9);
+
+    &__title {
+      font-size: $font-size-3xl;
+    }
+
+    &__image-wrap {
+      margin-top: $space-8;
+    }
+
+    &__image {
+      max-width: 440px;
+    }
+  }
+
+  // --- Inner hero ---
+
+  .alg-inner-hero {
+    @include section-padding($top: $space-9, $bottom: $space-8);
+
+    &__title {
+      font-size: $font-size-2xl;
+    }
+  }
+
+  // --- Ecosystem ---
+
+  .alg-ecosystem {
+    &__content {
+      padding-right: 0;
+      margin-bottom: $space-8;
+    }
+
+    &__image {
+      max-width: 380px;
+      margin: 0 auto;
+    }
+  }
+
+  // --- CTA section ---
+
+  .alg-cta-section {
+    &__image {
+      min-height: 280px;
+      margin-top: $space-8;
+    }
+  }
+
+  // --- Company block (servicios.html) ---
+
+  .alg-company-block {
+    gap: $space-5;
+
+    &__logo-wrap {
+      width: 100px;
+    }
+  }
+
+  // --- Logo strip ---
+
+  .alg-logo-strip {
+    &__track {
+      gap: $space-6;
+    }
+  }
+
+  // --- Contact info ---
+
+  .alg-contact-info {
+    padding-left: 0;
+    margin-top: $space-7;
+  }
+}
+
+
+// ================================================================
+// MOBILE — max-width: 767px ($bp-md - 1)
+// Ajustes más profundos: tipografías, espaciados, layouts.
+// ================================================================
+
+@include respond-to(md) {
+
+  // --- Tipografía global ---
+
+  .alg-section-header {
+    margin-bottom: $space-7;
+
+    &__subtitle {
+      font-size: $font-size-base;
+    }
+  }
+
+  // --- Sección base ---
+
+  .alg-section {
+    @include section-padding($top: $space-8, $bottom: $space-8);
+  }
+
+  // --- Hero principal ---
+
+  .alg-hero {
+    @include section-padding($top: $space-9, $bottom: $space-8);
+    text-align: center;
+
+    &__title {
+      font-size: $font-size-2xl;
+    }
+
+    &__subtitle {
+      font-size: $font-size-base;
+      max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    &__cta-group {
+      justify-content: center;
+    }
+
+    &__image-wrap {
+      margin-top: $space-8;
+    }
+
+    &__image {
+      max-width: 320px;
+    }
+  }
+
+  // --- Inner hero ---
+
+  .alg-inner-hero {
+    @include section-padding($top: $space-9, $bottom: $space-7);
+
+    &__title {
+      font-size: $font-size-xl;
+    }
+
+    &__subtitle {
+      font-size: $font-size-base;
+    }
+  }
+
+  // --- Stats strip ---
+
+  .alg-stats-strip {
+    @include section-padding($top: $space-7, $bottom: $space-7);
+
+    &__grid {
+      grid-template-columns: 1fr;
+      gap: $space-5;
+    }
+
+    .alg-stat + .alg-stat {
+      border-left: none;
+      border-top: 1px solid $color-border-dark;
+      padding-top: $space-5;
+    }
+  }
+
+  // --- Stat number ---
+
+  .alg-stat {
+    &__number {
+      font-size: $font-size-4xl;
+    }
+  }
+
+  // --- Logo strip ---
+
+  .alg-logo-strip {
+    @include section-padding($top: $space-6, $bottom: $space-6);
+
+    &__track {
+      gap: $space-5;
+    }
+
+    &__logo {
+      max-height: 28px;
+      max-width: 88px;
+    }
+  }
+
+  // --- Intro block ---
+
+  .alg-intro-block {
+    @include section-padding($top: $space-8, $bottom: $space-8);
+  }
+
+  // --- Two col ---
+
+  .alg-two-col {
+    &__image {
+      min-height: 240px;
+      margin-top: $space-7;
+    }
+  }
+
+  // --- Ecosystem ---
+
+  .alg-ecosystem {
+    &__content {
+      padding-right: 0;
+      margin-bottom: $space-7;
+    }
+
+    &__image {
+      max-width: 100%;
+    }
+  }
+
+  // --- Coverage ---
+
+  .alg-coverage {
+    @include section-padding($top: $space-8, $bottom: $space-8);
+
+    &__number {
+      font-size: $font-size-4xl;
+    }
+  }
+
+  // --- CTA section ---
+
+  .alg-cta-section {
+    text-align: center;
+
+    &__image {
+      min-height: 240px;
+      margin-top: $space-7;
+      object-position: center center;
+    }
+  }
+
+  // --- Cards generales ---
+
+  .alg-badge-card {
+    flex-direction: column;
+    gap: $space-2;
+
+    &__sigla {
+      min-width: auto;
+      font-size: $font-size-lg;
+    }
+  }
+
+  // --- Company card (empresas.html) ---
+
+  .alg-company-card {
+    padding: $space-6 $space-4;
+
+    &__logo {
+      max-width: 120px;
+      max-height: 44px;
+    }
+  }
+
+  // --- Company block (servicios.html) ---
+
+  .alg-company-block {
+    flex-direction: column;
+    gap: $space-4;
+
+    &__logo-wrap {
+      width: 100%;
+    }
+
+    &__logo {
+      max-width: 110px;
+      max-height: 40px;
+    }
+  }
+
+  // --- Formulario de contacto ---
+
+  .alg-contact-panel {
+    padding: $space-5;
+  }
+
+  .alg-contact-info {
+    padding-left: 0;
+    margin-top: $space-7;
+  }
+
+  .alg-map {
+    min-height: 220px;
+
+    &__iframe {
+      min-height: 220px;
+    }
+  }
+
+  // Campos en filas Bootstrap apiladas: sin padding lateral residual
+  .alg-contact-form {
+    .row > [class*="col"] .alg-contact-form__field {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+}
+
+
+// ================================================================
+// MOBILE PEQUEÑO — max-width: 575px ($bp-sm - 1)
+// Ajustes para pantallas muy estrechas. Solo lo estrictamente
+// necesario: reducir tamaños que resulten demasiado grandes.
+// ================================================================
+
+@include respond-to(sm) {
+
+  // --- Hero principal ---
+
+  .alg-hero {
+    @include section-padding($top: $space-8, $bottom: $space-7);
+
+    &__title {
+      font-size: $font-size-xl;
+    }
+
+    &__subtitle {
+      font-size: $font-size-sm;
+    }
+
+    &__image {
+      max-width: 100%;
+    }
+  }
+
+  // --- Inner hero ---
+
+  .alg-inner-hero {
+    &__title {
+      font-size: $font-size-lg;
+    }
+  }
+
+  // --- Stat number en pantallas muy pequeñas ---
+
+  .alg-stat {
+    &__number {
+      font-size: $font-size-3xl;
+    }
+  }
+
+  // --- Coverage number ---
+
+  .alg-coverage {
+    &__number {
+      font-size: $font-size-3xl;
+    }
+  }
+
+  // --- Section header ---
+
+  .alg-section-header {
+    margin-bottom: $space-6;
+  }
+
+  // --- Badge card: layout vertical compacto ---
+
+  .alg-badge-card {
+    padding: $space-3 $space-4;
+  }
+
+  // --- Contact panel: mínimo padding ---
+
+  .alg-contact-panel {
+    padding: $space-4;
+  }
+
+  // --- Map: altura mínima funcional ---
+
+  .alg-map {
+    min-height: 200px;
+
+    &__iframe {
+      min-height: 200px;
+    }
+  }
+}

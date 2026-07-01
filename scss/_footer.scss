@@ -1,0 +1,214 @@
+// ================================================================
+// _FOOTER.SCSS — ALG Static Academic Edition
+// Footer global. Layout de columnas Bootstrap con identidad ALG.
+// Presente en las 5 páginas — estructura y estilos idénticos.
+//
+// Estructura HTML esperada (Bootstrap grid dentro de .alg-footer):
+//   <footer class="alg-footer">
+//     <div class="container">
+//       <div class="row">
+//         <div class="col-lg-4 col-md-12"> logo + tagline </div>
+//         <div class="col-lg-4 col-md-6">  nav links     </div>
+//         <div class="col-lg-4 col-md-6">  redes sociales</div>
+//       </div>
+//       <hr class="alg-footer__divider">
+//       <div class="alg-footer__bottom">
+//         <p class="alg-footer__copyright">...</p>
+//       </div>
+//     </div>
+//   </footer>
+// ================================================================
+
+
+// ----------------------------------------------------------------
+// FOOTER PRINCIPAL
+// ----------------------------------------------------------------
+
+.alg-footer {
+  background-color: $color-dark-navy;
+  border-top: 1px solid $color-border-dark;
+
+  // Padding vertical: menos que las secciones de contenido —
+  // el footer es cierre, no protagonista.
+  @include section-padding($top: $space-9, $bottom: $space-6);
+
+
+  // ── LOGO ────────────────────────────────────────────────────
+
+  .alg-footer__logo {
+    display: block;
+    max-width: 160px;
+    margin-bottom: $space-5;
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+  }
+
+  // Descripción breve bajo el logo (opcional)
+  .alg-footer__tagline {
+    font-size: $font-size-sm;
+    color: $color-text-on-dark;
+    line-height: $line-height-relaxed;
+    max-width: 240px;
+    margin-bottom: 0;
+  }
+
+
+  // ── COLUMNA DE NAVEGACIÓN ────────────────────────────────────
+
+  .alg-footer__col-title {
+    font-family: $font-primary;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-semibold;
+    letter-spacing: $letter-spacing-wider;
+    text-transform: uppercase;
+    color: $color-white;
+    margin-bottom: $space-5;
+  }
+
+  .alg-footer__nav {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+  }
+
+  .alg-footer__nav-item {
+    margin-bottom: $space-3;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .alg-footer__nav-link {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-regular;
+    color: $color-text-on-dark;
+    text-decoration: none;
+    transition: $transition-fast;
+
+    &:hover {
+      color: $color-accent;
+      text-decoration: none;
+    }
+
+    &:focus-visible {
+      outline: 3px solid $color-focus-ring;
+      outline-offset: 2px;
+      border-radius: $radius-sm;
+      color: $color-accent;
+    }
+  }
+
+
+  // ── REDES SOCIALES ───────────────────────────────────────────
+  // Íconos en pastilla circular. Hover rellena con acento turquesa.
+
+  .alg-footer__social {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: $space-3;
+    margin-top: $space-2;
+  }
+
+  .alg-footer__social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: $radius-pill;
+    background-color: rgba($color-white, 0.07);
+    border: 1px solid $color-border-dark;
+    color: $color-text-on-dark;
+    text-decoration: none;
+    transition: $transition-base;
+
+    svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      display: block;
+    }
+
+    &:hover {
+      background-color: $color-accent;
+      border-color: $color-accent;
+      color: $color-dark-navy;
+      text-decoration: none;
+    }
+
+    &:focus-visible {
+      outline: 3px solid $color-focus-ring;
+      outline-offset: 3px;
+      background-color: $color-accent;
+      border-color: $color-accent;
+      color: $color-dark-navy;
+    }
+  }
+
+
+  // ── DIVISOR Y BANDA DE COPYRIGHT ─────────────────────────────
+
+  .alg-footer__divider {
+    border: none;
+    border-top: 1px solid $color-border-dark;
+    margin: $space-8 0 $space-6;     // 48px arriba, 32px abajo
+  }
+
+  .alg-footer__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: $space-3;
+  }
+
+  .alg-footer__copyright {
+    font-size: $font-size-xs;
+    color: $color-gray-500;
+    margin-bottom: 0;
+  }
+
+
+  // ── RESPONSIVE ───────────────────────────────────────────────
+
+  // Tablet (md — hasta 767px): columnas apiladas por Bootstrap grid.
+  // Solo se ajustan espaciados internos.
+  @include respond-to(md) {
+    @include section-padding($top: $space-8, $bottom: $space-5);
+
+    .alg-footer__logo {
+      margin-bottom: $space-4;
+    }
+
+    .alg-footer__tagline {
+      max-width: 100%;
+      margin-bottom: $space-6;
+    }
+
+    // Columnas apiladas necesitan aire entre sí
+    .alg-footer__col-title {
+      margin-top: $space-6;
+    }
+
+    .alg-footer__bottom {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+  }
+
+  // Mobile (sm — hasta 575px)
+  @include respond-to(sm) {
+    @include section-padding($top: $space-7, $bottom: $space-5);
+
+    .alg-footer__divider {
+      margin: $space-6 0 $space-5;
+    }
+  }
+}
